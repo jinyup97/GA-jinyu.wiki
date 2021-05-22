@@ -8,15 +8,10 @@ The aim of my project is to do a draft whole-genome assembly of the Durian Musan
 
 
 Basic analyses:
-● Reads preprocessing: trimming + quality check (before and after)
-● Genome assembly of PacBio reads.（CANU）
-● Correct the assembly with Illumina reads. (Pilon)
-● Assembly quality assessment.
-● Structural and functional annotation.（RepeatMasker）
-● Differential expression analyses. (Deseq2)
-Extra analyses:
-● Assembly with different parameters.
-● Assembly evaluation with more than one method.
-● Deeper analyses of differential expression analyses: e.g. different comparisons.
-● Transcriptome assembly.
+Reads preprocessing: trimming + quality check (before and after) software:fastq and Trimmomatic (illumina reads, dna and rna)
+Genome assembly of PacBio reads.（CANU）
+Correct the assembly with Illumina reads. (1. mapp the short illumina reads to the pacbio assembly using bwa, 2. Use Pilon to correct the assembly.)
+Assembly quality assessment. QUAST 
+Structural and functional annotation. BREAKER (structural annotation) and eggnog mapper (functional annotation
+Differential expression analyses. (1. Check quality of RNA seq. 2. Trim RNA seq. 3. Mapping RNA to assembly with star. 4. HTseq 5. Deseq2 )
 
