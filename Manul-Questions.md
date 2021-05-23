@@ -11,7 +11,7 @@ GATTTGGGGTTCAAAGCAGTATCGATCAAATAGTAAATCCATTTGTTCAACTCACAGTTT
 +
 !''*((((***+))%%%++)(%%%%).1***-+*''))**55CCF>>>>>>CCCCCCC65
 
-FASTQ is a standard format for preserving biological sequences (usually nucleic acid sequences) and their sequencing quality information.
+FASTQ is a standard format for preserving biological sequences (usually nucleic acid sequences) and their sequencing quality information. The sequence and quality information are identified using an ASCII character. Pair-ended sequencing typically has two files. The first file has exactly the same number of lines as the second file, and the sequencing sequence is arranged in exactly the same order. In the first file, the description information ends with a "/1", indicating that it is one end of the pair-ended sequencing. The description information of the corresponding sequence at the same position/line number in the second file ends with "/2", indicating that it is the other end of the pair-ended sequence.
 
 To think about:
 - How many reads have been discarded after trimming?
