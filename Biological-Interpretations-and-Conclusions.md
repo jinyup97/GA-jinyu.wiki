@@ -8,7 +8,9 @@ I also got an output fasta file called "pacbio.contigs.fasta", which I would use
 Before we did any further, we need to assess the quality of assembly. I downloaded fasta and gff3 files of my scaffold from NCBI and ran QUAST with them. 
 [QUAST report](https://github.com/jinyup97/GA-jinyu/blob/ac5cff592178dab88a6852c88e315e79c2ee88d2/report.html)
 
-Then we need to do structural and functional annotation. I chose BREKER for structural annotation. But BREKER requires RNA bam files, we only have RNA fastq files. Therefore, I should map RNA sequences to the assembly with STAR first and set output format as bam. When we got RNA bam files, I input them and Pilon-polished fasta file to BREKER to do the structural annotation. I got GTF file which contains all the annotations of genes. For doing structural annotation, I used eggnog mapper. But it can only input protein fasta file. I use a perl script called gtf2aa.pl in AUGUSTUS scripts to covert gtf file to protein fasta file. 
+Then we need to do structural and functional annotation. I chose BREKER for structural annotation. But BREKER requires RNA bam files, we only have RNA fastq files. Therefore, I should map RNA sequences to the assembly with STAR first and set output format as bam. When we got RNA bam files, I input them and Pilon-polished fasta file to BREKER to do the structural annotation. I got GTF file which contains all the annotations of genes. For doing structural annotation, I used eggnog mapper which could only input protein fasta file. So I use a perl script called gtf2aa.pl in AUGUSTUS scripts to covert gtf file to protein fasta file. 
+
+Finally, I was going to do differential analysis. I have RNA bam files that got from STAR before. I would use them and gtf file from BREKER to run HTseq in order to get reads count from each transcriptome. 
 
 
 
