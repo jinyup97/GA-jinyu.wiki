@@ -12,9 +12,32 @@ Then we need to do structural and functional annotation. I chose BREKER for stru
 
 Finally, I was going to do differential analysis. I have RNA bam files that got from STAR before. I would use them and gtf file from BREKER to run HTseq in order to get reads count from each transcriptome. From raw data, we have transcriptome from two cultivar Musang King and Monthong. For transcriptome of Musang King, they are from leaf, root, stem and aril. And all transcrpitome of Monthong is from aril. So for differential analysis with DEseq2, I did different comparison within cultivars and within organs. 
 
+* Differential analysis in aril between Musang King and Monthong. Genes that express different most significantly.
+> * g1217 F-box kelch-repeat protein
+> * g5158 Clp protease-related protein At4g12060
+> * g1218 F-box kelch-repeat protein
+> * g1216 N/A
+> * g378  translation initiation factor activity
 
+* Differential analysis in Musang King between stem and aril . Genes that express different most significantly.
+> * g2364 Oleosin 18.5
+> * g1342 thaumatin-like protein
+> * g4798 invertase inhibitor
+> * g4537 Domain of unknown function (DUF4228)
+> * g1217 F-box kelch-repeat protein
 
+* Differential analysis in Musang King between leaf and aril . Genes that express different most significantly.
+> * g2364 Oleosin 18.5
+> * g1342 thaumatin-like protein
+> * g1217 F-box kelch-repeat protein
+> * g4580 21 kDa protein-like
+> * g1218 F-box kelch-repeat protein
 
-
+* Differential analysis in Musang King between root and aril . Genes that express different most significantly.
+> * g2364 Oleosin 18.5
+> * g1342 thaumatin-like protein
+> * g1217 F-box kelch-repeat protein
+> * g5009 Late embryogenesis abundant protein
+> * g4537 Domain of unknown function (DUF4228)
 
 
