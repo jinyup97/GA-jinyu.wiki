@@ -1,6 +1,18 @@
 All the methods I have used for this project were basically in my project plan. Here I will write down biological interpretations and conclusions of my results.
 
-We have PicBio DNA reads of durian Musang King. We use CANU to assemble the PacBio reads. I chose scaffold 6 to do the assembly. And I will keep using this scaffold for subsequent analysis. 
+We have PicBio DNA reads of durian Musang King. We use CANU to assemble the PacBio reads. I chose scaffold 6 to do the assembly. And I will keep using this scaffold for subsequent analysis. After running CANU, I got a report file which contains the histogram of read lengths, the histogram or k-mers in the raw and corrected reads, the summary of corrected data, summary of overlaps, and the summary of contig lengths.
+[CANU report](https://github.com/jinyup97/GA-jinyu/blob/32fee5c96ebfe7377ff1baca42d2cc8e9e718f26/pacbio.report)
+
+I also got an output fasta file called "pacbio.contigs.fasta", which I would use it to do assembly correction. First, I use bwa to map Illumina short reads to the file "pacbio.contigs.fasta". I got a sam file. In oder to run Pilon, I made an index bam file by using samtools. Then I run Pilon to polish assembly with CANU output fasta file and bam file which was the result of short Illumina reads mapping. I named the output file of Pilon "pilon_polished.fasta". This file would be the final output of the assembly. 
+
+Before we did any further, we need to assess the quality of assembly. I downloaded fasta and gff3 files of my scaffold from NCBI and ran QUAST with them. 
+[QUAST report](https://github.com/jinyup97/GA-jinyu/blob/ac5cff592178dab88a6852c88e315e79c2ee88d2/report.html)
+
+Then we need to do structural and functional annotation. I chose BREKER for structural annotation. But BREKER requires RNA bam files, we only have RNA fastq files. Therefore, I should map RNA sequences to the assembly with STAR first and set output format as bam. When we got RNA bam files, I input them and Pilon-polished fasta file to BREKER to do the structural annotation. I got GTF file which contains all the annotations of genes. For doing structural annotation, I used eggnog mapper. But it can only input protein fasta file. I use a perl script called gtf2aa.pl in AUGUSTUS scripts to covert gtf file to protein fasta file. 
+
+
+
+
 
 
 
