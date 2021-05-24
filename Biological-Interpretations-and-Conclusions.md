@@ -10,9 +10,7 @@ Before we did any further, we need to assess the quality of assembly. I download
 
 Then we need to do structural and functional annotation. I chose BREKER for structural annotation. But BREKER requires RNA bam files, we only have RNA fastq files. Therefore, I should map RNA sequences to the assembly with STAR first and set output format as bam. When we got RNA bam files, I input them and Pilon-polished fasta file to BREKER to do the structural annotation. I got GTF file which contains all the annotations of genes. For doing structural annotation, I used eggnog mapper which could only input protein fasta file. So I use a perl script called gtf2aa.pl in AUGUSTUS scripts to covert gtf file to protein fasta file. 
 
-Finally, I was going to do differential analysis. I have RNA bam files that got from STAR before. I would use them and gtf file from BREKER to run HTseq in order to get reads count from each transcriptome. 
-
-
+Finally, I was going to do differential analysis. I have RNA bam files that got from STAR before. I would use them and gtf file from BREKER to run HTseq in order to get reads count from each transcriptome. From raw data, we have transcriptome from two cultivar Musang King and Monthong. For transcriptome of Musang King, they are from leaf, root, stem and aril. And all transcrpitome of Monthong is from aril. So for differential analysis with DEseq2, I did different comparison within cultivars and within organs. 
 
 
 
