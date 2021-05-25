@@ -27,11 +27,12 @@ After trimming, per base sequence quality of my data improved.
 * SLIDINGWINDOW: x : y Scan the read with a x-base wide sliding window, cutting when the average quality per base drops below y
 
 To think about:
-**- What information can you get from the plots and reports given by the assembler (if you get any)?**
-For example, in the report of canu, it has the histogram of read lengths, the histogram or k-mers in the raw and corrected reads, the summary of corrected data, summary of overlaps, and the summary of contig lengths.
 
-- What intermediate steps generate informative output about the assembly?
-Error correction, trimming and assembly.
+**What information can you get from the plots and reports given by the assembler (if you get any)?**
+* For example, in the report of canu, it has the histogram of read lengths, the histogram or k-mers in the raw and corrected reads, the summary of corrected data, summary of overlaps, and the summary of contig lengths.
+
+**What intermediate steps generate informative output about the assembly?**
+* Error correction, trimming and assembly.
 > * Load read into read database  gkpStore
 > * Count K-mer to calculate overlap between sequences
 > * Calculate the overlap
