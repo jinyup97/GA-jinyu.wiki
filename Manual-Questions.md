@@ -20,6 +20,9 @@ To think about:
 - What do the LEADING, TRAILING and SLIDINGWINDOW options do?
 
 
+LEADING Remove leading low quality or N bases 
+TRAILING Remove trailing low quality or N bases 
+SLIDINGWINDOW:x:y Scan the read with a x-base wide sliding window, cutting when the average quality per base drops below y
 
 To think about:
 - What information can you get from the plots and reports given by the assembler (if you get any)?
