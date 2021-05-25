@@ -42,31 +42,32 @@ Error correction, trimming and assembly.
 - How many contigs do you expect? How many do you obtain?
 * I got 735 contigs. I thought it should be more since the sequences are pretty long.
 
-- What is the difference between a ‘contig’ and a ‘unitig’?
+What is the difference between a ‘contig’ and a ‘unitig’?
 * A unitig is a special kind of contig. Unitig is more accurate than contig.
 
-- What is the difference between a ‘contig’ and a ‘scaffold’?
+What is the difference between a ‘contig’ and a ‘scaffold’?
 * Contigs can be assembled to scaffolds.
 
-- What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
+What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
 * K-MERS refers to dividing reads into strings containing K bases. Generally, reads of M length can be divided into M-K +1 K-MERS.
 If your reads are long enough and your coverage is high enough, the higher k-mer is preferred. For short reads like Illumina reads, short k-mer is preferred.
 
-- Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
+Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
 * During reads error correcting, the consistent sequence is selected from overlap to replace the original noise reads.
 
-- How different do different assemblers perform for the same data?
+How different do different assemblers perform for the same data?
 * Algorithms are different. Because the length of reads obtained by second-generation sequencing is short and contains less information, the completion of genome assembly requires a higher coverage. OLC algorithm is suitable for assembly of long reads and long sequences. The process of finding consensus sequence through the constructed OLC graph is actually a problem of finding Hamiltonian path, and the algorithm is very complex. If the OLC algorithm is adopted, the complexity and computation of assembly will be greatly increased. By using DBG algorithm, DBG graph is constructed through K-1 overlap relation, and contig sequence is obtained by looking for Euler path, which greatly simplifies the difficulty of assembly from the perspective of algorithm.
 
-- Can you see any other letter appart from AGTC in your assembly? If so, what are
+Can you see any other letter appart from AGTC in your assembly? If so, what are
 those?
 
 
 To think about:
-- What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
+
+What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
 * After reads assembly, different length of contigs can be obtained. A total contig length can be obtained by adding up all contig lengths. Then sort all the contigs from long to short, such as get Contig 1,Contig 2, Contig 3... ...... Contig 25. Add contigs with this order,When the length of the contigs is half the total length of the contig, the length of the last contig added is Contig N50. For example, when Contig 1+Contig 2+ Contig 3 +Contig 4= total length of Contig *1/2, the length of Contig 4 is ContigN50. Contig 50 can be used as a criterion for determining the quality of genome splicing results. N90 is the same but 90% of total contig length.
 
-- How does your assembly compare with the reference assembly? What can have caused the differences?
+How does your assembly compare with the reference assembly? What can have caused the differences?
 * The report is here[QUAST report](https://github.com/jinyup97/GA-jinyu/blob/ac5cff592178dab88a6852c88e315e79c2ee88d2/report.html). 
 But NCBI does not have proper gff3 file of my scaffold, so the report might not be accurate. The report said genome fraction of my assembly is 97.8%, I guess it was good since most bases are aligned in the reference.
 
