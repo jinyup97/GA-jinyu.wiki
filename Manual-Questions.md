@@ -1,8 +1,8 @@
-To think about:
-- What is the structure of a FASTQ file?
-- How is the quality of the data stored in the FASTQ files? How are paired reads identified?
-- How is the quality of your data?
-- What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?
+**To think about:**
+**- What is the structure of a FASTQ file?**
+**- How is the quality of the data stored in the FASTQ files? How are paired reads identified?**
+**- How is the quality of your data?**
+**- What can generate the issues you observe in your data? Can these cause any problems during subsequent analyses?**
 
 
 FASTQ example:
@@ -13,28 +13,54 @@ GATTTGGGGTTCAAAGCAGTATCGATCAAATAGTAAATCCATTTGTTCAACTCACAGTTT
 
 FASTQ is a standard format for preserving biological sequences (usually nucleic acid sequences) and their sequencing quality information. The sequence and quality information are identified using an ASCII character. Pair-ended sequencing typically has two files. The first file has exactly the same number of lines as the second file, and the sequencing sequence is arranged in exactly the same order. In the first file, the description information ends with a "/1", indicating that it is one end of the pair-ended sequencing. The description information of the corresponding sequence at the same position/line number in the second file ends with "/2", indicating that it is the other end of the pair-ended sequence. The quality of Illumina DNA data is really good, but the Illumina RNA data is not that good. The results of fastqc of them were uploaded in html files. I think the index of Illumina methods could become a problem, it might effect the assembly. So I cut them off by Trimmomatic.
 
+**To think about:**
+**- How many reads have been discarded after trimming?**
+**- How can this affect your future analyses and results?**
+**- How is the quality of your data after trimming?**
+**- What do the LEADING, TRAILING and SLIDINGWINDOW options do?**
+
+1268 reads of SRR6040095_scaffold_06.1.fastq.gz have been discarded after trimming
+If we do not trim our data, it might have some repeat sequences and low-quality fragments which will influence the accuracy of analysis.
+After trimming, per base sequence quality of my data improved.
+* LEADING Remove leading low quality or N bases 
+* TRAILING Remove trailing low quality or N bases 
+* SLIDINGWINDOW: x : y Scan the read with a x-base wide sliding window, cutting when the average quality per base drops below y
+
 To think about:
-- How many reads have been discarded after trimming?
-- How can this affect your future analyses and results?
-- How is the quality of your data after trimming?
-- What do the LEADING, TRAILING and SLIDINGWINDOW options do?
+**- What information can you get from the plots and reports given by the assembler (if you get any)?**
+For example, in the report of canu, it has the histogram of read lengths, the histogram or k-mers in the raw and corrected reads, the summary of corrected data, summary of overlaps, and the summary of contig lengths.
 
-
-LEADING Remove leading low quality or N bases 
-TRAILING Remove trailing low quality or N bases 
-SLIDINGWINDOW:x:y Scan the read with a x-base wide sliding window, cutting when the average quality per base drops below y
-
-To think about:
-- What information can you get from the plots and reports given by the assembler (if you get any)?
 - What intermediate steps generate informative output about the assembly?
+Error correction, trimming and assembly.
+> * Load read into read database  gkpStore
+> * Count K-mer to calculate overlap between sequences
+> * Calculate the overlap
+> * Load overlap to overlap Database OVLStore
+> * Complete specific analysis target according to READ and OVERLAPS
+
+
 - How many contigs do you expect? How many do you obtain?
+I got 735 contigs. I thought it should be more since the sequences are pretty long.
+
 - What is the difference between a ‘contig’ and a ‘unitig’?
+A unitig is a special kind of contig. Unitig is more accurate than contig.
+
 - What is the difference between a ‘contig’ and a ‘scaffold’?
+Contigs can be assembled to scaffolds.
+
 - What are the k-mers? What k-mer(s) should you use? What are the problems and benefits of choosing a small kmer? And a big k-mer?
+K-MERS refers to dividing reads into strings containing K bases. Generally, reads of M length can be divided into M-K +1 K-MERS.
+If your reads are long enough and your coverage is high enough, the higher k-mer is preferred. For short reads like Illumina reads, short k-mer is preferred.
+
 - Some assemblers can include a read-correction step before doing the assembly. What is this step doing?
+During reads error correcting, the consistent sequence is selected from overlap to replace the original noise reads.
+
 - How different do different assemblers perform for the same data?
+Algorithms are different. Because the length of reads obtained by second-generation sequencing is short and contains less information, the completion of genome splicing requires a higher coverage. OLC algorithm is suitable for assembly of long reads and long sequences. The process of finding consensus sequence through the constructed OLC graph is actually a problem of finding Hamiltonian path, and the algorithm is very complex. If the OLC algorithm is adopted, the complexity and computation of splicing will be greatly increased. By using DBG algorithm, DBG graph is constructed through K-1 overlap relation, and contig sequence is obtained by looking for Euler path, which greatly simplifies the difficulty of assembly from the perspective of algorithm.
+
 - Can you see any other letter appart from AGTC in your assembly? If so, what are
 those?
+
 
 To think about:
 - What do measures like N50, N90, etc. mean? How can they help you evaluate the quality of your assembly? Which measure is the best to summarize the quality of the assembly (N50, number of ORFs, completeness, total size, longest contig ...)
