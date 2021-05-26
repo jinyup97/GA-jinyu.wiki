@@ -75,3 +75,26 @@ But NCBI does not have proper gff3 file of my scaffold, so the report might not 
 * I might not do more preprocessing work than the public one, like I didn't masking some repeat fragments.
 
 
+To think about:
+- What is the structure of a SAM file, and how does it relate to a BAM file?
+> Sequence Alignment Map (SAM) is a text-based format for storing biological sequences aligned to a reference sequence. BAM is the binary format of SAM, so both formats are the same, except that BAM files take up less storage space and are faster to compute.
+
+
+* > Col	Field	Description
+* > 1	QNAME	Query (pair) NAME
+* > 2	FLAG	bitwise FLAG
+* > 3	RNAME	Reference sequence NAME
+* > 4	POS	1-based leftmost POSition/coordinate of clipped sequence
+* > 5	MAPQ	MAPping Quality (Phred-scaled)
+* > 6	CIAGR	extended CIGAR string
+* > 7	MRNM	Mate Reference sequence NaMe (‘=’ if same as RNAME)
+* > 8	MPOS	1-based Mate POSistion
+* > 9	ISIZE	Inferred insert SIZE
+* > 10	SEQ	query SEQuence on the same strand as the reference
+* > 11	QUAL	query QUALity (ASCII-33 gives the Phred base quality)
+* > 12	OPT	variable OPTional fields in the format TAG:VTYPE:VALUE
+
+
+
+
+
